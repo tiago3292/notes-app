@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block title %}Dashboard · Notes App{%
+endblock %} {% block content %}
+<section class="mx-auto max-w-4xl">
+  <div class="border border-zinc-800 bg-zinc-900 p-6">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl font-semibold text-orange-600">Welcome, {{current_user.username}}!</h1>
+        <div class="flex items-right gap-3">
+          <a
+          href="{{url_for('auth.change_password')}}"
+          class="bg-zinc-800 px-3 py-1.5 text-zinc-300 hover:bg-zinc-700 text-sm">
+          Change Password
+          </a>
+          <a
+          href="{{url_for('auth.logout')}}"
+          class="bg-rose-500/20 px-3 py-1.5 text-rose-300 hover:bg-rose-500/30 text-sm">
+          Logout
+          </a>
+        </div>
+    </div>
+
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="border border-zinc-800 p-4">
+        <div class="text-zinc-400 text-sm mb-2">Overview</div>
+        <div class="text-zinc-100">No data yet — add widgets later.</div>
+      </div>
+      <div class="border border-zinc-800 p-4">
+        <div class="text-zinc-400 text-sm mb-2">Recent Activity</div>
+        <div class="text-zinc-100">Nothing here yet.</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
