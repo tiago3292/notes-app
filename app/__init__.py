@@ -20,7 +20,9 @@ def create_app(): #Application factory patten
 	login_manager.login_view = "auth.login"
 
 	from .auth.routes import auth_bp
+	from .notes.routes import notes_bp
 	app.register_blueprint(auth_bp)
+	app.register_blueprint(notes_bp)
 
 	@app.route("/health/db")
 	def health_db():
