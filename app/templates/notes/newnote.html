@@ -1,10 +1,22 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="bg-zinc-800">
-	<input type="text" name="title" placeholder="Title"
-	class="bg-zinc-800">
-	<br>
-	<textarea name="text" placeholder="Text"
-	class="w-60 h-60 resize-none border-none bg-zinc-800"></textarea>
-</div>
+<form method="POST" action="{{ url_for('notes.new_note') }}">
+	<div class="bg-zinc-900 border border-zinc-700 flex flex-col p-5 mb-5">
+		<input type="text" name="title" placeholder="Title"
+		class="bg-zinc-900 outline-none font-mono font-bold text-5xl text-orange-600 mt-2"><br>
+
+		<hr class="border-zinc-700">
+		<textarea name="text" placeholder="Text" rows="20"
+		class="resize-none mt-3 border-none outline-none bg-zinc-900"></textarea>
+	</div>
+
+	<div class="flex">
+		<a
+		href="{{ url_for('dashboard') }}"
+		class="mr-3 bg-zinc-800 px-3 py-2 font-bold text-zinc-300">Cancel</a>
+
+		<button type="submit"
+		class="bg-orange-600 text-zinc-900 font-bold pl-5 pr-5 cursor-pointer">Save</button>
+	</div>
+</form>
 {% endblock %}

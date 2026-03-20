@@ -9,3 +9,11 @@ class User(UserMixin, db.Model):
 
 	def __repr__(self):
 		return f"<User {self.username}>"
+
+class Note(db.Model):
+	note_id = db.Column(db.Integer, primary_key=True)
+	title = db.Column(db.String(), nullable=False)
+	text = db.Column(db.String())
+
+	def __repr__(self):
+		return f"<Note {self.title}>"

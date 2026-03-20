@@ -6,6 +6,11 @@ endblock %} {% block content %}
       <h1 class="text-2xl font-semibold text-orange-600">Welcome, {{current_user.username}}!</h1>
         <div class="flex items-right gap-3">
           <a
+          href="{{url_for('notes.new_note')}}"
+          class="bg-lime-600/50 px-3 py-1.5 text-lime-300 hover:bg-lime-600/60 text-sm">
+          [+] New note
+          </a>
+          <a
           href="{{url_for('auth.change_password')}}"
           class="bg-zinc-800 px-3 py-1.5 text-zinc-300 hover:bg-zinc-700 text-sm">
           Change Password
@@ -18,15 +23,20 @@ endblock %} {% block content %}
         </div>
     </div>
 
-    <div class="mt-6 grid gap-4 md:grid-cols-2">
-      <div class="border border-zinc-800 p-4">
-        <div class="text-zinc-400 text-sm mb-2">Overview</div>
-        <div class="text-zinc-100">No data yet — add widgets later.</div>
+    <div class="mt-6 grid gap-4 md:grid-cols-1">
+      
+      <div>
+        <h2 class="text-zinc-400 text-sm mb-2">Your notes</h2>
+        <p class="text-zinc-100">No data yet — add widgets later.</p>
       </div>
-      <div class="border border-zinc-800 p-4">
-        <div class="text-zinc-400 text-sm mb-2">Recent Activity</div>
-        <div class="text-zinc-100">Nothing here yet.</div>
-      </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <span class="bg-rose-500 p-4">Test 1</span>
+          <span class="bg-lime-500 p-4">Test 2</span>
+          <span class="bg-rose-500 p-4">Test 3</span>
+          <span class="bg-lime-500 p-4">Test 4</span>
+        </div>
+        
     </div>
   </div>
 </section>
