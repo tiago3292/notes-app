@@ -3,7 +3,7 @@ endblock %} {% block content %}
 <section class="mx-auto max-w-4xl">
   <div class="border border-zinc-800 bg-zinc-900 p-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-semibold text-orange-600">Welcome, {{current_user.username}}!</h1>
+      <h1 class="text-5xl font-semibold text-orange-600">Welcome, {{current_user.username}}!</h1>
         <div class="flex items-right gap-3">
           <a
           href="{{url_for('notes.new_note')}}"
@@ -24,19 +24,18 @@ endblock %} {% block content %}
     </div>
 
     <div class="mt-6 grid gap-4 md:grid-cols-1">
-      
-      <div>
-        <h2 class="text-zinc-400 text-sm mb-2">Your notes</h2>
-        <p class="text-zinc-100">No data yet — add widgets later.</p>
-      </div>
 
-        <div class="mt-6 grid gap-4 md:grid-cols-3">
-          <span class="bg-rose-500 p-4">Test 1</span>
-          <span class="bg-lime-500 p-4">Test 2</span>
-          <span class="bg-rose-500 p-4">Test 3</span>
-          <span class="bg-lime-500 p-4">Test 4</span>
+      <h2 class="text-zinc-400 text-2xl italic">Your notes</h2>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-4">
+          {% for note in current_user.notes %}
+            <a href="{{url_for('notes.note', id=note.id)}}" class="mt-6 grid gap-4 bg-zinc-900 hover:bg-zinc-700 border border-zinc-800 p-3 max-h-13 content-start">
+              <p class="font-mono font-bold text-2xl text-orange-600">{{ note.title }}</p>
+              <p class="truncate text-zinc-300 text-sm">{{ note.text }}</p>
+            </a>
+          {% endfor %}
         </div>
-        
+
     </div>
   </div>
 </section>

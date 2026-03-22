@@ -1,7 +1,7 @@
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, login_required
-from sqlalchemy import text
+from sqlalchemy import text, create_engine
 from datetime import timedelta
 
 db = SQLAlchemy()
@@ -11,7 +11,7 @@ def create_app(): #Application factory patten
 	app = Flask(__name__)
 
 	app.config['SECRET_KEY'] = 'secret-key'
-	app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///app.db"
+	app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql://postgres:pwd@localhost:5432/app"
 	app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 	app.config['REMEMBER_COOKIE_DURATION'] = timedelta(days=15)
 

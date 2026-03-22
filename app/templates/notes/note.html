@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Note view · Notes App{%endblock %}
+
+{% block content %}
+	<a
+	href="{{ url_for('dashboard') }}"
+	class="mr-3 bg-zinc-800 px-3 py-2 font-bold text-zinc-300"><< Back</a>
+
+	<div class="bg-zinc-900 border border-zinc-700 flex flex-col p-5 my-5">
+		<h1 class="bg-zinc-900 outline-none font-mono font-bold text-5xl text-orange-600 mt-2">{{ note.title }}</h1>
+		<br>
+
+		<hr class="border-zinc-700">
+		<p class="resize-none mt-3 border-none outline-none bg-zinc-900">{{ note.text }}</p>
+	</div>
+
+	<div class="flex justify-between">
+		<a
+		href="{{ url_for('notes.edit_note', id=note.id) }}"
+		class="mr-3 bg-lime-600/50 hover:bg-lime-600/60 font-bold text-lime-300 px-3 py-2 ">Edit</a>
+
+		<form method="POST" action="{{ url_for('notes.delete_note', id=note.id) }}">
+			<button type="submit"
+			class="bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 font-bold px-3 py-2 cursor-pointer">Delete</button>
+		</form>
+	</div>
+{% endblock %}
